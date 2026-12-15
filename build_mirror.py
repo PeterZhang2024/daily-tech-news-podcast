@@ -85,18 +85,6 @@ def build(source_xml: bytes) -> bytes:
     set_text(owner, q("name"), SHOW["owner_name"])
     set_text(owner, q("email"), SHOW["owner_email"])
 
-    # Cover: use the hosted show cover (stable Pages URL)
-    cover = "https://peterzhang2024.github.io/daily-tech-news-podcast/cover.jpg"
-    img = channel.find(q("image"))
-    if img is None:
-        img = ET.SubElement(channel, q("image"))
-    img.set("href", cover)
-    image = channel.find("image")
-    if image is None:
-        image = ET.SubElement(channel, "image")
-    set_text(image, "url", cover)
-    set_text(image, "title", SHOW["title"])
-
     # Categories: replace any existing with Technology + News > Tech News
     for cat in channel.findall(q("category")):
         channel.remove(cat)
