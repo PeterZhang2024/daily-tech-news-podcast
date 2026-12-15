@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a directory-ready mirror of the 每日科技新闻 RSS feed.
+"""Build a directory-ready mirror of the 芯跳加速 RSS feed.
 
 The Muse-generated feed is missing structured fields Apple Podcasts and
 Spotify require (itunes:author, itunes:owner/email, category, zh-CN language).
@@ -10,7 +10,7 @@ result against the fields both platforms check.
 Usage:
     python3 build_mirror.py [--source URL | --source-file feed.xml] [--out feed.xml]
 
-Default source is the current 每日科技新闻 feed. The output is a static XML
+Default source is the current 芯跳加速 feed. The output is a static XML
 file to host at a stable public URL (e.g. GitHub Pages). Re-run after each
 daily episode publishes, then redeploy the file.
 """
@@ -25,16 +25,17 @@ SOURCE_FEED = (
 )
 
 SHOW = {
-    "title": "每日科技新闻",
+    "title": "芯跳加速",
     "author": "Jarvis 与 Peter",
     "owner_name": "Chi Zhang",
     "owner_email": "chizhang1981@gmail.com",
     "language": "zh-CN",
     "copyright": "© 2026 Peter",
     "description": (
-        "每天早上10分钟，Jarvis与Peter带你看懂全球与中国最重要的科技新闻："
+        "《芯跳加速》每天早上10分钟，Jarvis与Peter带你看懂全球与中国最重要的科技新闻："
         "AI、芯片与算力、机器人、互联网平台和科技公司资本动态。"
-        "不做流水账，每期一条主线，讲清发生了什么、为什么重要。"
+        "不做流水账，每期一条主线。"
+        "作者：Jarvis 与 Peter。联系邮箱：chizhang1981@gmail.com。"
         "节目为AI辅助制作，主持人声音为合成音色；内容仅供参考，不构成投资建议。"
     ),
     "keywords": "科技新闻,人工智能,AI,芯片,算力,机器人,互联网,科技公司,每日新闻",
@@ -95,8 +96,16 @@ def build(source_xml: bytes) -> bytes:
     sub = ET.SubElement(news, q("category"))
     sub.set("text", "Tech News")
 
-    # Items: preserve guid/enclosure/pubDate; fill author/explicit/type only
+    # Channel image title follows the show title
+    img_title = channel.find("image/title")
+    if img_title is not None:
+        img_title.text = SHOW["title"]
+
+    # Items: preserve guid/enclosure/pubDate; rename old show prefix in titles
     for item in channel.findall("item"):
+        t = item.find("title")
+        if t is not None and t.text and t.text.startswith("每日科技新闻"):
+            t.text = "芯跳加速" + t.text[len("每日科技新闻"):]
         if item.find(q("author")) is None:
             set_text(item, q("author"), SHOW["author"])
         if item.find(q("explicit")) is None:
