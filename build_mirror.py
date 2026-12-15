@@ -39,6 +39,11 @@ SHOW = {
         "节目为AI辅助制作，主持人声音为合成音色；内容仅供参考，不构成投资建议。"
     ),
     "keywords": "科技新闻,人工智能,AI,芯片,算力,机器人,互联网,科技公司,每日新闻",
+    # New filename on cover change: platforms cache artwork by URL
+    # (Spotify recommends a fresh URL for new cover art).
+    "cover_url": (
+        "https://peterzhang2024.github.io/daily-tech-news-podcast/cover-v2.jpg"
+    ),
 }
 
 ITUNES = "http://www.itunes.com/dtds/podcast-1.0.dtd"
@@ -96,10 +101,17 @@ def build(source_xml: bytes) -> bytes:
     sub = ET.SubElement(news, q("category"))
     sub.set("text", "Tech News")
 
-    # Channel image title follows the show title
-    img_title = channel.find("image/title")
-    if img_title is not None:
-        img_title.text = SHOW["title"]
+    # Channel cover: point both image/url and itunes:image at the
+    # current cover file (fresh URL per cover version, avoids cache).
+    image = channel.find("image")
+    if image is None:
+        image = ET.SubElement(channel, "image")
+    set_text(image, "url", SHOW["cover_url"])
+    set_text(image, "title", SHOW["title"])
+    itunes_image = channel.find(q("image"))
+    if itunes_image is None:
+        itunes_image = ET.SubElement(channel, q("image"))
+    itunes_image.set("href", SHOW["cover_url"])
 
     # Items: preserve guid/enclosure/pubDate; rename old show prefix in titles
     for item in channel.findall("item"):
