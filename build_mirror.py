@@ -33,6 +33,9 @@ SOURCE_FEEDS = [
     "8ea8ec9a-2732-4302-87f0-4be98c2b0804",
     "https://muse.ai/podcasts/feed/1282833584924172/"
     "8e584f74-e1f1-49ae-896c-f6dc8e6f25a1",
+    # Original 个人播客 feed holds the 2026-12-13/14 episodes.
+    "https://muse.ai/podcasts/feed/1282833584924172/"
+    "8f092118-5c7c-43d1-97b6-e01cf2750e9b",
 ]
 SOURCE_FEED = SOURCE_FEEDS[0]
 PAGES_BASE = "https://peterzhang2024.github.io/daily-tech-news-podcast"
