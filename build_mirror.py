@@ -15,14 +15,33 @@ file to host at a stable public URL (e.g. GitHub Pages). Re-run after each
 daily episode publishes, then redeploy the file.
 """
 import argparse
+import email.utils
+import json
+import os
+import re
+import subprocess
 import sys
+import tempfile
 import urllib.request
 import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
 
-SOURCE_FEED = (
+# Primary source is the renamed 芯跳加速 feed (from 2026-12-16); the old
+# 每日科技新闻 feed is merged in so earlier episodes are never lost.
+SOURCE_FEEDS = [
     "https://muse.ai/podcasts/feed/1282833584924172/"
-    "8e584f74-e1f1-49ae-896c-f6dc8e6f25a1"
-)
+    "8ea8ec9a-2732-4302-87f0-4be98c2b0804",
+    "https://muse.ai/podcasts/feed/1282833584924172/"
+    "8e584f74-e1f1-49ae-896c-f6dc8e6f25a1",
+]
+SOURCE_FEED = SOURCE_FEEDS[0]
+PAGES_BASE = "https://peterzhang2024.github.io/daily-tech-news-podcast"
+# Loudness normalization (Peter's decision 2026-12-16): episodes published
+# on/after this date are normalized (two-pass loudnorm, ~-16 LUFS,
+# true peak <= -1 dBTP, 44.1kHz CBR 128kbps), hosted in this repo under
+# audio/<guid>.mp3, and the mirror enclosure points at the normalized file.
+NORMALIZE_SINCE = datetime(2026, 12, 16, tzinfo=timezone.utc)
+MANIFEST = "normalized.json"
 
 SHOW = {
     "title": "芯跳加速",
@@ -124,8 +143,113 @@ def build(source_xml: bytes) -> bytes:
             set_text(item, q("explicit"), "false")
         if item.find(q("episodeType")) is None:
             set_text(item, q("episodeType"), "full")
+        guid = (item.findtext("guid") or "").strip()
+        enc = item.find("enclosure")
+        local = os.path.join("audio", f"{guid}.mp3") if guid else ""
+        if enc is not None and local and os.path.isfile(local):
+            enc.set("url", f"{PAGES_BASE}/audio/{guid}.mp3")
+            enc.set("length", str(os.path.getsize(local)))
+            enc.set("type", "audio/mpeg")
 
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "podcast-rss-mirror/1.0"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read()
+
+
+def merge_sources(xml_list):
+    """Channel from first feed; items merged, deduped by guid, newest first."""
+    root = ET.fromstring(xml_list[0])
+    channel = root.find("channel")
+    seen, items = set(), []
+    for data in xml_list:
+        ch = ET.fromstring(data).find("channel")
+        for item in ch.findall("item"):
+            guid = (item.findtext("guid") or "").strip()
+            if guid and guid in seen:
+                continue
+            seen.add(guid)
+            items.append(item)
+    def pub(item):
+        try:
+            return email.utils.parsedate_to_datetime(item.findtext("pubDate"))
+        except Exception:
+            return datetime.min.replace(tzinfo=timezone.utc)
+    items.sort(key=pub, reverse=True)
+    for item in channel.findall("item"):
+        channel.remove(item)
+    for item in items:
+        channel.append(item)
+    return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+
+
+def measure_loudness(path):
+    out = subprocess.run(
+        ["ffmpeg", "-i", path, "-af", "loudnorm=print_format=json",
+         "-f", "null", "-"], capture_output=True, text=True)
+    m = re.search(r"\{[^}]*\"input_i\"[^}]*\}", out.stderr, re.S)
+    if not m:
+        raise RuntimeError(f"loudnorm measure failed for {path}")
+    return json.loads(m.group(0))
+
+
+def normalize_episode(item, manifest):
+    guid = (item.findtext("guid") or "").strip()
+    enc = item.find("enclosure")
+    if not guid or enc is None:
+        return
+    try:
+        pub = email.utils.parsedate_to_datetime(item.findtext("pubDate"))
+    except Exception:
+        return
+    if pub < NORMALIZE_SINCE:
+        return
+    dest = os.path.join("audio", f"{guid}.mp3")
+    if os.path.isfile(dest) and guid in manifest:
+        return
+    os.makedirs("audio", exist_ok=True)
+    with tempfile.TemporaryDirectory() as td:
+        raw = os.path.join(td, "raw.mp3")
+        with open(raw, "wb") as f:
+            f.write(fetch(enc.get("url")))
+        m = measure_loudness(raw)
+        filt = ("loudnorm=I=-16:TP=-1.0:LRA=11"
+                f":measured_I={m['input_i']}:measured_TP={m['input_tp']}"
+                f":measured_LRA={m['input_lra']}"
+                f":measured_thresh={m['input_thresh']}"
+                f":offset={m['target_offset']}:linear=true")
+        tmp = os.path.join(td, "out.mp3")
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", raw, "-af", filt, "-ar", "44100",
+             "-codec:a", "libmp3lame", "-b:a", "128k", tmp],
+            check=True, capture_output=True, text=True)
+        v = measure_loudness(tmp)
+        i, tp = float(v["input_i"]), float(v["input_tp"])
+        if not (-18.5 <= i <= -14.5) or tp > -0.9:
+            raise RuntimeError(
+                f"normalized {guid} out of spec: {i} LUFS, TP {tp}")
+        os.replace(tmp, dest)
+    manifest[guid] = {
+        "file": dest, "bytes": os.path.getsize(dest),
+        "integrated_lufs": i, "true_peak_dbtp": tp,
+        "source_url": enc.get("url"),
+    }
+    print(f"normalized {guid}: {i} LUFS, TP {tp} dBTP, "
+          f"{manifest[guid]['bytes']} bytes")
+
+
+def normalize_all(merged_xml):
+    manifest = {}
+    if os.path.isfile(MANIFEST):
+        manifest = json.load(open(MANIFEST))
+    root = ET.fromstring(merged_xml)
+    for item in root.find("channel").findall("item"):
+        normalize_episode(item, manifest)
+    with open(MANIFEST, "w") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2, sort_keys=True)
 
 
 def validate(xml_bytes: bytes) -> list:
@@ -154,18 +278,22 @@ def validate(xml_bytes: bytes) -> list:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--source", default=SOURCE_FEED)
+    ap.add_argument("--source", default=None,
+                    help="single source override (default: merge SOURCE_FEEDS)")
     ap.add_argument("--source-file")
+    ap.add_argument("--normalize", action="store_true",
+                    help="loudness-normalize new episodes into audio/")
     ap.add_argument("--out", default="feed.xml")
     args = ap.parse_args()
 
     if args.source_file:
         data = open(args.source_file, "rb").read()
+    elif args.source:
+        data = fetch(args.source)
     else:
-        req = urllib.request.Request(
-            args.source, headers={"User-Agent": "podcast-rss-mirror/1.0"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            data = r.read()
+        data = merge_sources([fetch(u) for u in SOURCE_FEEDS])
+    if args.normalize:
+        normalize_all(data)
 
     out = build(data)
     missing = validate(out)
