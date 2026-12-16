@@ -1,8 +1,9 @@
 {
   "ep-dae9273d-73b1-4294-98bb-09bf8100511b": {
-    "bytes": 8842582,
+    "bytes": 8842581,
     "file": "audio/ep-dae9273d-73b1-4294-98bb-09bf8100511b.mp3",
     "integrated_lufs": -17.36,
+    "source_url": "https://muse.ai/podcasts/media/1282833584924172/8ea8ec9a-2732-4302-87f0-4be98c2b0804/ep-dae9273d-73b1-4294-98bb-09bf8100511b.mp3",
     "true_peak_dbtp": -1.2
   }
 }
