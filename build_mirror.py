@@ -154,6 +154,8 @@ def build(source_xml: bytes) -> bytes:
             set_text(item, q("explicit"), "false")
         if item.find(q("episodeType")) is None:
             set_text(item, q("episodeType"), "full")
+        if item.find("link") is None:
+            set_text(item, "link", f"{PAGES_BASE}/")
         guid = (item.findtext("guid") or "").strip()
         enc = item.find("enclosure")
         local = os.path.join("audio", f"{guid}.mp3") if guid else ""
