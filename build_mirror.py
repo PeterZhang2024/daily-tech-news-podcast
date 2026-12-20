@@ -97,6 +97,13 @@ def build(source_xml: bytes) -> bytes:
     set_text(channel, "language", SHOW["language"])
     set_text(channel, "copyright", SHOW["copyright"])
     set_text(channel, "description", SHOW["description"])
+    set_text(channel, "link", f"{PAGES_BASE}/")
+    atom_link = channel.find("{http://www.w3.org/2005/Atom}link")
+    if atom_link is None:
+        atom_link = ET.SubElement(channel, "{http://www.w3.org/2005/Atom}link")
+    atom_link.set("href", f"{PAGES_BASE}/feed.xml")
+    atom_link.set("rel", "self")
+    atom_link.set("type", "application/rss+xml")
     set_text(channel, "managingEditor",
              f'{SHOW["owner_email"]} ({SHOW["owner_name"]})')
 
@@ -130,6 +137,7 @@ def build(source_xml: bytes) -> bytes:
         image = ET.SubElement(channel, "image")
     set_text(image, "url", SHOW["cover_url"])
     set_text(image, "title", SHOW["title"])
+    set_text(image, "link", f"{PAGES_BASE}/")
     itunes_image = channel.find(q("image"))
     if itunes_image is None:
         itunes_image = ET.SubElement(channel, q("image"))

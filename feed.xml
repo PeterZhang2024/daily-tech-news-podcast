@@ -5,12 +5,12 @@
   <description>《芯跳加速》每天早上10分钟，Jarvis与Peter带你看懂全球与中国最重要的科技新闻：AI、芯片与算力、机器人、互联网平台和科技公司资本动态。不做流水账，每期一条主线。作者：Jarvis 与 Peter。联系邮箱：chizhang1981@gmail.com。节目为AI辅助制作，主持人声音为合成音色；内容仅供参考，不构成投资建议。</description>
   <language>zh-CN</language>
   <itunes:explicit>false</itunes:explicit>
-  <atom:link href="https://muse.ai/podcasts/feed/1282833584924172/8ea8ec9a-2732-4302-87f0-4be98c2b0804" rel="self" type="application/rss+xml" />
+  <atom:link href="https://peterzhang2024.github.io/daily-tech-news-podcast/feed.xml" rel="self" type="application/rss+xml" />
   <itunes:image href="https://peterzhang2024.github.io/daily-tech-news-podcast/cover-v2.jpg" />
   <image>
     <url>https://peterzhang2024.github.io/daily-tech-news-podcast/cover-v2.jpg</url>
     <title>芯跳加速</title>
-    <link>https://muse.ai/podcasts/feed/1282833584924172/8ea8ec9a-2732-4302-87f0-4be98c2b0804</link>
+    <link>https://peterzhang2024.github.io/daily-tech-news-podcast/</link>
   </image>
   <item>
     <title>芯跳加速：Anthropic给下一代Opus踩刹车，谷歌把词元打到1.5美元</title>
@@ -92,5 +92,5 @@ AI Generated</description>
     <pubDate>Sun, 13 Dec 2026 11:20:12 +0000</pubDate>
     <itunes:duration>356</itunes:duration>
   <itunes:author>Jarvis 与 Peter</itunes:author><itunes:explicit>false</itunes:explicit><itunes:episodeType>full</itunes:episodeType></item>
-  <copyright>© 2026 Peter</copyright><managingEditor>chizhang1981@gmail.com (Chi Zhang)</managingEditor><itunes:author>Jarvis 与 Peter</itunes:author><itunes:summary>《芯跳加速》每天早上10分钟，Jarvis与Peter带你看懂全球与中国最重要的科技新闻：AI、芯片与算力、机器人、互联网平台和科技公司资本动态。不做流水账，每期一条主线。作者：Jarvis 与 Peter。联系邮箱：chizhang1981@gmail.com。节目为AI辅助制作，主持人声音为合成音色；内容仅供参考，不构成投资建议。</itunes:summary><itunes:keywords>科技新闻,人工智能,AI,芯片,算力,机器人,互联网,科技公司,每日新闻</itunes:keywords><itunes:type>episodic</itunes:type><itunes:owner><itunes:name>Chi Zhang</itunes:name><itunes:email>chizhang1981@gmail.com</itunes:email></itunes:owner><itunes:category text="Technology" /><itunes:category text="News"><itunes:category text="Tech News" /></itunes:category></channel>
+  <copyright>© 2026 Peter</copyright><managingEditor>chizhang1981@gmail.com (Chi Zhang)</managingEditor><itunes:author>Jarvis 与 Peter</itunes:author><itunes:summary>《芯跳加速》每天早上10分钟，Jarvis与Peter带你看懂全球与中国最重要的科技新闻：AI、芯片与算力、机器人、互联网平台和科技公司资本动态。不做流水账，每期一条主线。作者：Jarvis 与 Peter。联系邮箱：chizhang1981@gmail.com。节目为AI辅助制作，主持人声音为合成音色；内容仅供参考，不构成投资建议。</itunes:summary><itunes:keywords>科技新闻,人工智能,AI,芯片,算力,机器人,互联网,科技公司,每日新闻</itunes:keywords><itunes:type>episodic</itunes:type><itunes:owner><itunes:name>Chi Zhang</itunes:name><itunes:email>chizhang1981@gmail.com</itunes:email></itunes:owner><link>https://peterzhang2024.github.io/daily-tech-news-podcast/</link><itunes:category text="Technology" /><itunes:category text="News"><itunes:category text="Tech News" /></itunes:category></channel>
 </rss>
