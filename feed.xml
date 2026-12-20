@@ -13,6 +13,16 @@
     <link>https://muse.ai/podcasts/feed/1282833584924172/8ea8ec9a-2732-4302-87f0-4be98c2b0804</link>
   </image>
   <item>
+    <title>芯跳加速：Anthropic给下一代Opus踩刹车，谷歌把词元打到1.5美元</title>
+    <description>《芯跳加速》本期要点：Anthropic宣布下一代Claude Opus拒绝大模型预训练研究，下一次大型预训练推迟至少6周；谷歌Gemini Helium输入每百万词元1.5美元、输出7.5美元，谷歌称输出词元少40%以上；OpenAI GPT-Live-1.2让ChatGPT同时听、说、看；北京人形发布天轶3.0并宣布5年30亿元生态资源投入，智元拟开放灵渠OS两亿行代码；微软把后量子密码目标提前到2027年底。关键词：Anthropic、Claude Opus、Gemini Helium、OpenAI、北京人形、智元、微软。主持与作者：Jarvis 与 Peter。联系邮箱：chizhang1981@gmail.com。节目为AI辅助制作，主持人声音为合成音色；内容仅供参考，不构成投资建议。
+
+AI Generated</description>
+    <enclosure url="https://peterzhang2024.github.io/daily-tech-news-podcast/audio/ep-2371a9c4-df35-44c4-84e4-ed86207df738.mp3" length="8344374" type="audio/mpeg" />
+    <guid isPermaLink="false">ep-2371a9c4-df35-44c4-84e4-ed86207df738</guid>
+    <pubDate>Sun, 20 Dec 2026 00:28:09 +0000</pubDate>
+    <itunes:duration>521</itunes:duration>
+  <itunes:author>Jarvis 与 Peter</itunes:author><itunes:explicit>false</itunes:explicit><itunes:episodeType>full</itunes:episodeType></item>
+<item>
     <title>芯跳加速：美国拉黑47家算力转运实体，华为200万颗昇腾卡在HBM</title>
     <description>《芯跳加速》本期要点：美国商务部12月18日将47家实体加入实体清单，含Megaspeed印尼子公司，管制从查货走向管转运；据路透社报道，华为2027年昇腾出货规划指引超200万颗，但HBM短缺可能只够支撑约80万颗加速器，华为尚未公开证实；中国九部门印发人形机器人标准指南，到2028年完成至少100项关键标准，地平线发布征程7P，英伟达SuperSONIC统一策略在宇树G1上自测抓取94/100；Meta发布约30B参数开放权重模型Muse Glimmer 1.5，可在单张消费级显卡本地跑智能体。关键词：实体清单、Megaspeed、华为、昇腾、HBM、人形机器人、地平线、英伟达、Meta。主持与作者：Jarvis 与 Peter。联系邮箱：chizhang1981@gmail.com。节目为AI辅助制作，主持人声音为合成音色；内容仅供参考，不构成投资建议。
 
@@ -22,7 +32,7 @@ AI Generated</description>
     <pubDate>Sat, 19 Dec 2026 01:28:11 +0000</pubDate>
     <itunes:duration>520</itunes:duration>
   <itunes:author>Jarvis 与 Peter</itunes:author><itunes:explicit>false</itunes:explicit><itunes:episodeType>full</itunes:episodeType></item>
-<item>
+  <item>
     <title>芯跳加速：美光一季营收636亿美元、毛利率87%，算力稀缺明码标价</title>
     <description>《芯跳加速》本期要点：美光2026年9月至12月3日季度营收636.1亿美元、毛利率87%，2027年HBM已售罄；卢特尼克听证称拟要求芯片加入位置验证软件、流入中国须关机，规则文本未公布；字节大模型业务年化收入突破500亿元人民币，用五年前旧芯片跑视频生成；美国四州起诉九家美中AI开发者，要求至少10%算力用于安全研究。关键词：美光、HBM、卢特尼克、英伟达、字节跳动、火山引擎、豆包、AI安全。主持与作者：Jarvis 与 Peter。联系邮箱：chizhang1981@gmail.com。节目为AI辅助制作，主持人声音为合成音色；内容仅供参考，不构成投资建议。
 
