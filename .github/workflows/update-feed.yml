@@ -1,7 +1,9 @@
 name: Update podcast RSS mirror
 on:
   schedule:
+    - cron: '0 1 * * *'
     - cron: '40 2 * * *'
+    - cron: '0 4 * * *'
   push:
     paths:
       - build_mirror.py
