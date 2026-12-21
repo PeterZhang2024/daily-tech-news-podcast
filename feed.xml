@@ -13,6 +13,16 @@
     <link>https://peterzhang2024.github.io/daily-tech-news-podcast/</link>
   </image>
   <item>
+    <title>芯跳加速：参议院全票通过芯片管制，华为8颗950PR首拆</title>
+    <description>《芯跳加速》本期要点：美国参议院一致同意通过芯片出口管制打包法案（AI监督、芯片安全、MATCH三法案），众议院北京时间周二凌晨快速程序表决，需三分之二多数；鸿海旗下鸿佰科技近100颗英伟达芯片涉嫌被盗，调查进行中；华为昇腾650服务器首拆，8颗昇腾950PR、HBM 112GB，整机功耗与实测未披露；DeepSeek发布3FS系统论文，自报日均超100万亿词元、缓存命中率最高97.6%；美团LongCat-2.6-Flash预览上线。关键词：芯片出口管制、英伟达、华为昇腾、DeepSeek、美团LongCat。主持与作者：Jarvis 与 Peter。联系邮箱：chizhang1981@gmail.com。节目为AI辅助制作，主持人声音为合成音色；内容仅供参考，不构成投资建议。
+
+AI Generated</description>
+    <enclosure url="https://peterzhang2024.github.io/daily-tech-news-podcast/audio/ep-9ffcfd85-cae5-41ba-b1dc-99b9d9c710f5.mp3" length="9179874" type="audio/mpeg" />
+    <guid isPermaLink="false">ep-9ffcfd85-cae5-41ba-b1dc-99b9d9c710f5</guid>
+    <pubDate>Mon, 21 Dec 2026 00:28:03 +0000</pubDate>
+    <itunes:duration>573</itunes:duration>
+  <itunes:author>Jarvis 与 Peter</itunes:author><itunes:explicit>false</itunes:explicit><itunes:episodeType>full</itunes:episodeType><link>https://peterzhang2024.github.io/daily-tech-news-podcast/</link></item>
+<item>
     <title>芯跳加速：Anthropic给下一代Opus踩刹车，谷歌把词元打到1.5美元</title>
     <description>《芯跳加速》本期要点：Anthropic宣布下一代Claude Opus拒绝大模型预训练研究，下一次大型预训练推迟至少6周；谷歌Gemini Helium输入每百万词元1.5美元、输出7.5美元，谷歌称输出词元少40%以上；OpenAI GPT-Live-1.2让ChatGPT同时听、说、看；北京人形发布天轶3.0并宣布5年30亿元生态资源投入，智元拟开放灵渠OS两亿行代码；微软把后量子密码目标提前到2027年底。关键词：Anthropic、Claude Opus、Gemini Helium、OpenAI、北京人形、智元、微软。主持与作者：Jarvis 与 Peter。联系邮箱：chizhang1981@gmail.com。节目为AI辅助制作，主持人声音为合成音色；内容仅供参考，不构成投资建议。
 
@@ -22,7 +32,7 @@ AI Generated</description>
     <pubDate>Sun, 20 Dec 2026 00:28:09 +0000</pubDate>
     <itunes:duration>521</itunes:duration>
   <itunes:author>Jarvis 与 Peter</itunes:author><itunes:explicit>false</itunes:explicit><itunes:episodeType>full</itunes:episodeType><link>https://peterzhang2024.github.io/daily-tech-news-podcast/</link></item>
-<item>
+  <item>
     <title>芯跳加速：美国拉黑47家算力转运实体，华为200万颗昇腾卡在HBM</title>
     <description>《芯跳加速》本期要点：美国商务部12月18日将47家实体加入实体清单，含Megaspeed印尼子公司，管制从查货走向管转运；据路透社报道，华为2027年昇腾出货规划指引超200万颗，但HBM短缺可能只够支撑约80万颗加速器，华为尚未公开证实；中国九部门印发人形机器人标准指南，到2028年完成至少100项关键标准，地平线发布征程7P，英伟达SuperSONIC统一策略在宇树G1上自测抓取94/100；Meta发布约30B参数开放权重模型Muse Glimmer 1.5，可在单张消费级显卡本地跑智能体。关键词：实体清单、Megaspeed、华为、昇腾、HBM、人形机器人、地平线、英伟达、Meta。主持与作者：Jarvis 与 Peter。联系邮箱：chizhang1981@gmail.com。节目为AI辅助制作，主持人声音为合成音色；内容仅供参考，不构成投资建议。
 
