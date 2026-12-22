@@ -40,5 +40,12 @@
     "integrated_lufs": -17.36,
     "source_url": "https://muse.ai/podcasts/media/1282833584924172/8ea8ec9a-2732-4302-87f0-4be98c2b0804/ep-dae9273d-73b1-4294-98bb-09bf8100511b.mp3",
     "true_peak_dbtp": -1.2
+  },
+  "ep-f81d7f11-63ad-45da-baa8-c00702813ea2": {
+    "bytes": 8150248,
+    "file": "audio/ep-f81d7f11-63ad-45da-baa8-c00702813ea2.mp3",
+    "integrated_lufs": -16.45,
+    "source_url": "https://muse.ai/podcasts/media/1282833584924172/8ea8ec9a-2732-4302-87f0-4be98c2b0804/ep-f81d7f11-63ad-45da-baa8-c00702813ea2.mp3",
+    "true_peak_dbtp": -2.42
   }
 }
