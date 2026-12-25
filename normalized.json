@@ -27,6 +27,13 @@
     "source_url": "https://muse.ai/podcasts/media/1282833584924172/8ea8ec9a-2732-4302-87f0-4be98c2b0804/ep-67b65e91-7555-4142-81eb-3ae7db84bfa4.mp3",
     "true_peak_dbtp": -1.19
   },
+  "ep-845b8f30-73ef-46aa-b136-2ca53ad679f4": {
+    "bytes": 8118483,
+    "file": "audio/ep-845b8f30-73ef-46aa-b136-2ca53ad679f4.mp3",
+    "integrated_lufs": -16.5,
+    "source_url": "https://muse.ai/podcasts/media/1282833584924172/8ea8ec9a-2732-4302-87f0-4be98c2b0804/ep-845b8f30-73ef-46aa-b136-2ca53ad679f4.mp3",
+    "true_peak_dbtp": -1.66
+  },
   "ep-8d6713e6-07f3-4347-88bc-9ba04f61fea2": {
     "bytes": 8613346,
     "file": "audio/ep-8d6713e6-07f3-4347-88bc-9ba04f61fea2.mp3",
