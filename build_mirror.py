@@ -222,6 +222,16 @@ def normalize_episode(item, manifest):
     if pub < NORMALIZE_SINCE:
         return
     dest = os.path.join("audio", f"{guid}.mp3")
+    # VibeVoice 7B audio may arrive as base64 chunks (push_files is UTF-8 only)
+    chunk_dir = os.path.join("audio_chunks", guid)
+    if not os.path.isfile(dest) and os.path.isdir(chunk_dir):
+        import base64 as _b64
+        parts = sorted(os.listdir(chunk_dir))
+        os.makedirs("audio", exist_ok=True)
+        with open(dest, "wb") as f:
+            for p in parts:
+                f.write(_b64.b64decode(open(os.path.join(chunk_dir, p)).read()))
+        print(f"reassembled {dest} from {len(parts)} chunks")
     if os.path.isfile(dest) and guid in manifest:
         return
     os.makedirs("audio", exist_ok=True)
