@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Mirror sync fallback: a push touching this file triggers the update workflow.
 """Build a directory-ready mirror of the 芯跳加速 RSS feed.
 
 The Muse-generated feed is missing structured fields Apple Podcasts and
