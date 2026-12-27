@@ -332,3 +332,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+# Mirror sync fallback trigger 2026-12-27 (10:10 check: feed still on 2026-12-26 episode).
