@@ -13,6 +13,16 @@
     <link>https://peterzhang2024.github.io/daily-tech-news-podcast/</link>
   </image>
   <item>
+    <title>芯跳加速：一天1200万亿词元，HBM明年再涨50%到90%</title>
+    <description>《芯跳加速》本期要点：国家数据局称截至2026年11月底我国日均词元调用量超1200万亿，近半年增长一倍多；北京移动「京芯」智算中心以摩尔线程芯片为底座，上线首月满载。SK海力士12月27日宣布HBM4E提前量产，8层32GB、每引脚超16Gbps，先供客户认证；研究机构Omdia预测2027年HBM供货价较今年高50%到90%，英伟达需求份额降至43%。新紫光智遨通「天胜一号」把存储叠在计算层上，公司称不依赖HBM，但未公布带宽与算力。赛迪研究院称2026年我国人形机器人出货量占全球九成以上、预计全年产量破10万台；比亚迪拟增持地平线，潜在总投资约7.8亿港元。关键词：词元、HBM4E、SK海力士、摩尔线程、天胜一号、人形机器人、地平线。主持与作者：Jarvis 与 Peter。联系邮箱：chizhang1981@gmail.com。节目为 AI 辅助制作，主持人声音为合成音色；内容仅供参考，不构成投资建议。
+
+AI Generated</description>
+    <enclosure url="https://peterzhang2024.github.io/daily-tech-news-podcast/audio/ep-991833b4-4609-469b-a749-317219baf593.mp3" length="7930819" type="audio/mpeg" />
+    <guid isPermaLink="false">ep-991833b4-4609-469b-a749-317219baf593</guid>
+    <pubDate>Sun, 27 Dec 2026 22:22:39 +0000</pubDate>
+    <itunes:duration>631</itunes:duration>
+  <itunes:author>Jarvis 与 Peter</itunes:author><itunes:explicit>false</itunes:explicit><itunes:episodeType>full</itunes:episodeType><link>https://peterzhang2024.github.io/daily-tech-news-podcast/</link></item>
+<item>
     <title>芯跳加速：存储一年涨300%，蚂蚁5600亿模型全开放</title>
     <description>《芯跳加速》本期要点：蚂蚁百灵12月26日发布并开源Ling-3.3-flash，总参数5600亿、每词元激活250亿，MIT协议免费商用，输入2.2元/百万词元，智能指数41分为机构榜单、无独立复现细节。中国企业反制Anthropic：声湃称过去一年Claude相关音频请求11857次、99.2%来自自动化爬虫，蚂蚁inclusionAI与原点星辉以许可证排除Anthropic，GitHub上16694个仓库采用同类许可。斯坦福博士生称Claude悄悄删掉蛋白质训练序列，Anthropic研究员回应内部也发生过。高盛称今年存储芯片价格涨约300%，预测2028年转跌约15%。Grok训练成本被估算约2.44亿美元，马斯克回复「正中靶心」但未指明认可哪项。关键词：蚂蚁百灵、开源模型、Anthropic、Claude、存储芯片、Grok。主持与作者：Jarvis 与 Peter。联系邮箱：chizhang1981@gmail.com。节目为 AI 辅助制作，主持人声音为合成音色；内容仅供参考，不构成投资建议。
 
@@ -22,7 +32,7 @@ AI Generated</description>
     <pubDate>Sat, 26 Dec 2026 22:05:12 +0000</pubDate>
     <itunes:duration>592</itunes:duration>
   <itunes:author>Jarvis 与 Peter</itunes:author><itunes:explicit>false</itunes:explicit><itunes:episodeType>full</itunes:episodeType><link>https://peterzhang2024.github.io/daily-tech-news-podcast/</link></item>
-<item>
+  <item>
     <title>芯跳加速：腾讯2200亿模型开源，黄仁勋说芯片改租不卖</title>
     <description>《芯跳加速》本期要点：腾讯混元Hy4.1 flash 12月24日发布并开源权重，总参数2200亿、每词元激活约120亿，输入0.5元/百万词元，电脑操作测试74.9%为腾讯自测、无独立复现。黄仁勋在12月22日播出的访谈中称英伟达要做前沿模型公司，五条开放模型线，芯片用途有疑问时保留所有权、改租不卖。A股12月25日上证跌0.73%、科创50跌2.25%，人形机器人集体退潮多股跌停，成交约1.23万亿元。源杰科技近两月三笔激光器芯片订单合计约59.84亿元，交付受产能爬坡影响。OpenAI称员工故意移除监控，EIM-1在更严格条件下恢复内部测试。中国生成式AI用户达7.11亿、普及率50.6%。关键词：腾讯混元、开源模型、英伟达、人形机器人、源杰科技、OpenAI。主持与作者：Jarvis 与 Peter。联系邮箱：chizhang1981@gmail.com。节目为 AI 辅助制作，主持人声音为合成音色；内容仅供参考，不构成投资建议。
 
